@@ -43,13 +43,10 @@ BANK = {
     "holder": "Byggekilden ApS",
     "iban": "GB06 CLRB 0428 6089 1252 83",
     "swift": "CLRBGB22518",
-    "account": "89125283",
-    "sort": "04-28-60",
 }
 
 BANK_INFO_LINES = [
     f"Kontohaver: {BANK['holder']} | IBAN: {BANK['iban']} | SWIFT/BIC: {BANK['swift']}",
-    f"Kontonr.: {BANK['account']} | Sort code: {BANK['sort']}",
     "Betalingsbetingelser: Bankoverførsel. Fakturanr. bedes angivet ved betaling.",
 ]
 
@@ -499,8 +496,6 @@ def generer_pdf(inv: pd.DataFrame, fakturanr: int, to_info: dict, filename_prefi
     pdf.cell(95, 6, f"IBAN: {BANK['iban']}", ln=1)
     pdf.set_x(10)
     pdf.cell(95, 6, f"SWIFT/BIC: {BANK['swift']}", ln=1)
-    pdf.set_x(10)
-    pdf.cell(95, 6, f"Kontonr.: {BANK['account']} | Sort code: {BANK['sort']}", ln=1)
     y_left_end = pdf.get_y()
 
     pdf.set_font("Arial", "B", 12)
